@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -53,6 +53,8 @@ namespace BluescreenSimulator.Views
 
         private void SetUpQR()
         {
+            // NOTE: tried to fix the qr code being blue despite choice, idk if it will be a long term fix
+            // should work for now ¯\_(ツ)_/¯
             if (_vm.UseOriginalQR)
             {
                 QrCodeImage.Source = Imaging.CreateBitmapSourceFromHBitmap(Properties.Resources.qr.GetHbitmap(), IntPtr.Zero, Int32Rect.Empty, BitmapSizeOptions.FromEmptyOptions());
@@ -85,7 +87,7 @@ namespace BluescreenSimulator.Views
             MainText1.Visibility = Visibility.Hidden;
             MainText2.Visibility = Visibility.Hidden;
             Progress.Visibility = Visibility.Hidden;
-            Qrcode.Visibility = Visibility.Hidden;
+            // NOTE: removed some stuff to prevent conflicts, qr code visibility is handled by xaml binding: {Binding ShowQR, Converter={StaticResource BoolToVisibilityConverter}} (dunno if this is the best way to do it but it works)
             MoreInfo.Visibility = Visibility.Hidden;
             SupportPerson.Visibility = Visibility.Hidden;
             StopCode.Visibility = Visibility.Hidden;
@@ -97,7 +99,6 @@ namespace BluescreenSimulator.Views
             MoreInfo.Visibility = Visibility.Visible;
             SupportPerson.Visibility = Visibility.Visible;
             StopCode.Visibility = Visibility.Visible;
-            Qrcode.Visibility = Visibility.Visible;
         }
         
         private static readonly Key[] BlockingKeys = { Key.System, F4, LWin, RWin, Tab, LeftAlt, RightAlt };

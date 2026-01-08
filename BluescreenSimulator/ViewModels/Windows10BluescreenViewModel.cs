@@ -1,4 +1,4 @@
-﻿using System.Threading;
+using System.Threading;
 using BluescreenSimulator.Views;
 
 namespace BluescreenSimulator.ViewModels
@@ -65,9 +65,16 @@ namespace BluescreenSimulator.ViewModels
         public bool HideQR
         {
             get => Model.HideQR;
-            set => SetModelProperty(value, others: nameof(ShowQR));
+            set 
+            { 
+                // NOTE: fixed qr visibility issue
+                SetModelProperty(value, others: nameof(ShowQR));
+                OnPropertyChanged(nameof(ShowQR));
+            }
         }
 
+        // NOTE: made ShowQR computed property that depends on HideQR
+        // OnPropertyChanged call above should ensure UI update when this property's value changes
         public bool ShowQR => !HideQR;
         [CmdParameter("-oq", Description = "Use original QR code", FullAlias = "origqr")]
         public bool UseOriginalQR
