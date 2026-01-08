@@ -1,4 +1,4 @@
-﻿<Window x:Class="BluescreenSimulator.Views.BluescreenWindow"
+<Window x:Class="BluescreenSimulator.Views.BluescreenWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -51,8 +51,10 @@
                            x:Name="QrCodeImage">
                         <Image.Style>
                             <Style TargetType="Image">
+                                <!-- NOTE: path to the transparent qr code which is used by default-->
                                 <Setter Property="Source" Value="/Resources/qr_transparent.png"/>
                                 <Style.Triggers>
+                                    <!-- NOTE: path to the original blue qr code when UseOriginalQR is true -->
                                     <DataTrigger Binding="{Binding UseOriginalQR}" Value="True">
                                         <Setter Property="Source" Value="/Resources/qr.png"></Setter>
                                     </DataTrigger>

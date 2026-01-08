@@ -98,7 +98,7 @@ namespace BluescreenSimulator
         {
             if (!c.StartsWith("#")) c = $"#{c}";
             // Removes the F at the beginning, which makes the resulting hex be 7 chars long, not 6
-            c = $"#{c.Substring(2)}";
+            c = $"#{c.Substring(3)}";
             try
             {
                 var color = ColorConverter.ConvertFromString(c) as Color?;

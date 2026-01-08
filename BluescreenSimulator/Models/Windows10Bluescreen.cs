@@ -1,4 +1,4 @@
-﻿using Strings = BluescreenSimulator.Properties.Windows10BluescreenResources;
+using Strings = BluescreenSimulator.Properties.Windows10BluescreenResources;
 namespace BluescreenSimulator
 {
     public class Windows10Bluescreen : BluescreenBase
@@ -19,7 +19,8 @@ namespace BluescreenSimulator
 
         public bool HideQR { get; set; } = false;
 
-        public bool UseOriginalQR { get; set; } = true;
+        // NOTE: transparent QR code is used by default
+        public bool UseOriginalQR { get; set; } = false;
 		
         public double TextDelay { get; set; }
     }
